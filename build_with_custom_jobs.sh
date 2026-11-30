@@ -11,7 +11,12 @@ if [[ ! $current_dir =~ ^(autoware|pilot-auto) ]]; then
     exit 1
 fi
 
-rosdep install -y --from-paths src --ignore-src --rosdistro $ROS_DISTRO
+# autoware_launch などが src ではなく launcher/ にあることもある
+ROSDEP_PATHS="src"
+if [ -d launcher ]; then
+    ROSDEP_PATHS="src launcher"
+fi
+rosdep install -y --from-paths ${ROSDEP_PATHS} --ignore-src --rosdistro $ROS_DISTRO
 
 # なぜか再ビルドだとエラー起きまくるので一度削除
 rm -rf \
