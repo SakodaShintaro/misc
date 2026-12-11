@@ -16,7 +16,11 @@ ROSDEP_PATHS="src"
 if [ -d launcher ]; then
     ROSDEP_PATHS="src launcher"
 fi
-rosdep install -y --from-paths ${ROSDEP_PATHS} --ignore-src --rosdistro $ROS_DISTRO
+PIP_BREAK_SYSTEM_PACKAGES=1 rosdep install -y \
+  --from-paths src \
+  --ignore-src \
+  --rosdistro $ROS_DISTRO \
+  --skip-keys "tier4_api_msgs python-yamale-pip"
 
 # なぜか再ビルドだとエラー起きまくるので一度削除
 rm -rf \

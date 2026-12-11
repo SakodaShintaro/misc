@@ -26,5 +26,9 @@ vcs import --recursive src < $(dirname $0)/simulator.repos
 vcs pull src
 vcs export src --exact > my_autoware_$(date +"%Y%m%d").repos
 rosdep update
-rosdep install -y --from-paths src --ignore-src --rosdistro $ROS_DISTRO
+PIP_BREAK_SYSTEM_PACKAGES=1 rosdep install -y \
+  --from-paths src \
+  --ignore-src \
+  --rosdistro $ROS_DISTRO \
+  --skip-keys "tier4_api_msgs python-yamale-pip"
 $(dirname $0)/build_with_custom_jobs.sh 1
